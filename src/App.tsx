@@ -1,11 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import heroImg from "./assets/hero.png";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
+  const [burritoLovers, setBurritoLovers] = useState<any[]>([]);
+
+  async function loadBurritoLovers() {
+    try {
+      const res = await fetch(
+        "http://localhost:5000/api/people/search/burritos",
+      );
+      const json = await res.json();
+      setBurritoLovers(json.data || []);
+    } catch (e) {
+      // ignore for now
+      setBurritoLovers([]);
+    }
+  }
 
   return (
     <>
@@ -113,10 +127,27 @@ function App() {
         </div>
       </section>
 
+      <section style={{ padding: 20 }}>
+        <h2 className="text-xl font-bold">Burrito lovers (from API)</h2>
+        <button
+          onClick={loadBurritoLovers}
+          className="mt-2 p-2 bg-blue-500 text-white rounded"
+        >
+          Load
+        </button>
+        <ul className="mt-2 list-disc list-inside">
+          {burritoLovers.map((p) => (
+            <li key={p._id}>
+              {p.name} {p.age ? `(${p.age})` : ""}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className="ticks"></div>
       <section id="spacer"></section>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
