@@ -73,3 +73,35 @@ export default defineConfig([
   },
 ])
 ```
+
+Security & Local Setup
+----------------------
+
+- **Do not commit secrets.** This repository uses a local `.env` file to store sensitive values like the MongoDB connection string. `.env` is ignored by Git via `.gitignore`.
+- To run the backend locally, create a `.env` file in the project root with the following values (example, do NOT paste secrets into public places):
+
+```env
+# .env (local - never commit)
+MONGO_URI="your-mongodb-connection-string-here"
+PORT=5000
+```
+
+- Start the backend server (runtime JS in `backend/server.js`):
+
+```bash
+npm run server       # run once
+npm run server:dev   # run with --watch
+```
+
+- Start the frontend (Vite):
+
+```bash
+npm run dev
+```
+
+Notes
+-----
+- The repo intentionally keeps secrets out of version control. If you added credentials locally for testing, ensure you remove them or rotate them if they may have been exposed.
+- If the backend logs `querySrv ECONNREFUSED`, check your MongoDB Atlas Network Access list and allow your IP (or 0.0.0.0/0 for quick testing), and ensure outbound DNS/SRV queries are permitted on your network.
+
+If you'd like, I can: add a sample `.env.example`, remove any accidentally tracked secrets, or help you rotate credentials.
